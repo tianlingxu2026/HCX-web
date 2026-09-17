@@ -2,20 +2,26 @@
 
 import { motion, useReducedMotion } from "motion/react";
 
-export function HeroBooth() {
+export type BoothScene = "content" | "space" | "onsite";
+
+export function HeroBooth({ scene = "space" }: { scene?: BoothScene }) {
   const reduce = useReducedMotion();
 
   return (
-    <div className="booth-scene" aria-hidden>
+    <div className={`booth-scene booth-scene-${scene}`} aria-hidden>
       <div className="booth-halo" />
+      <div className="booth-hall" />
       <div className="booth-floor" />
       <div className="booth-structure">
+        <div className="booth-truss" />
         <div className="booth-wall booth-wall-back">
           <div className="booth-screen">
             <div className="screen-grid" />
-            <div className={`helix ${reduce ? "" : "helix-spin"}`} />
-            <div className="screen-x" />
-            <p className="screen-kicker">Life sciences · Spatial brand</p>
+            <div className="screen-brand">
+              <span>HC</span>
+              <span className="fascia-x">X</span>
+            </div>
+            <p className="screen-kicker">Exhibition environment</p>
           </div>
         </div>
         <div className="booth-wall booth-wall-left" />
@@ -25,30 +31,37 @@ export function HeroBooth() {
         </div>
         <div className="booth-counter" />
         <div className="booth-plinth" />
+        <div className="booth-seat a" />
+        <div className="booth-seat b" />
         <div className="booth-canopy" />
         <div className="booth-lightbar" />
+        <div className="booth-figure" />
       </div>
       {!reduce ? (
         <motion.div
           className="booth-scan"
-          animate={{ y: ["8%", "78%", "8%"] }}
-          transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
+          animate={{ y: ["18%", "62%", "18%"] }}
+          transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }}
         />
       ) : null}
     </div>
   );
 }
 
-type ThumbVariant = "compact" | "custom" | "large" | "program";
+export type ServiceVisualKind =
+  | "content"
+  | "space"
+  | "production"
+  | "support"
+  | "global";
 
-export function BoothThumb({ variant }: { variant: ThumbVariant }) {
+export function ServiceVisual({ kind }: { kind: ServiceVisualKind }) {
   return (
-    <div className={`thumb thumb-${variant}`} aria-hidden>
-      <div className="thumb-floor" />
-      <div className="thumb-mass a" />
-      <div className="thumb-mass b" />
-      <div className="thumb-screen" />
-      <div className="thumb-x" />
+    <div className={`service-visual service-visual-${kind}`}>
+      <div className="service-visual-floor" />
+      <div className="service-visual-mass a" />
+      <div className="service-visual-mass b" />
+      <div className="service-visual-accent" />
     </div>
   );
 }

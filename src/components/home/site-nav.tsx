@@ -5,10 +5,9 @@ import { useEffect, useState } from "react";
 import { Logo } from "./logo";
 
 const links = [
+  { href: "#work", label: "Work" },
   { href: "#services", label: "Services" },
-  { href: "#industries", label: "Industries" },
-  { href: "#experience", label: "Experience" },
-  { href: "#global-reach", label: "Global Reach" },
+  { href: "#global-reach", label: "Global" },
   { href: "#about", label: "About" },
   { href: "#contact", label: "Contact" },
 ];
@@ -49,7 +48,7 @@ export function SiteNav() {
             <a
               key={link.href}
               href={link.href}
-              className="text-[13px] tracking-[0.04em] text-charcoal/75 transition-colors hover:text-charcoal"
+              className="text-[13px] tracking-[0.04em] text-charcoal/75 transition-colors hover:text-hcx"
             >
               {link.label}
             </a>
@@ -80,7 +79,7 @@ export function SiteNav() {
               <a
                 key={link.href}
                 href={link.href}
-                className="rounded-xl px-3 py-3 text-base text-charcoal"
+                className="rounded-xl px-3 py-3 text-base text-charcoal transition-colors hover:text-hcx"
                 onClick={() => setOpen(false)}
               >
                 {link.label}

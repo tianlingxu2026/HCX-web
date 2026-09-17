@@ -7,58 +7,8 @@ import {
 } from "lucide-react";
 import { InquiryForm } from "./inquiry-form";
 import { Reveal } from "./reveal";
-import { BoothThumb, NetworkVisual } from "./visuals";
-
-const services = [
-  {
-    index: "01",
-    title: "Exhibition Design",
-    copy: "From compact booths to large-scale custom stands, we turn brand ideas into clear, engaging physical experiences.",
-  },
-  {
-    index: "02",
-    title: "Production & Build",
-    copy: "Production, installation, dismantling and local execution coordinated through one integrated project team.",
-  },
-  {
-    index: "03",
-    title: "Project Management",
-    copy: "One point of contact connecting design, suppliers, venues and on-site teams.",
-  },
-  {
-    index: "04",
-    title: "Global Delivery",
-    copy: "Asia-Pacific expertise supported by an international production and delivery network.",
-  },
-];
-
-const industries = [
-  {
-    title: "Biotech & Pharma",
-    copy: "Brand environments for scientific narratives, pipeline conversations and global congress presence.",
-    motif: "helix",
-  },
-  {
-    title: "MedTech & Diagnostics",
-    copy: "Precision spaces for devices, IVD platforms and clinical demonstration.",
-    motif: "device",
-  },
-  {
-    title: "CRO & Clinical Research",
-    copy: "Quietly authoritative settings for partnership, protocol and operational credibility.",
-    motif: "nodes",
-  },
-  {
-    title: "Healthcare",
-    copy: "Human-centered exhibition architecture for care brands and health systems.",
-    motif: "care",
-  },
-  {
-    title: "Technology",
-    copy: "Clear spatial systems for platforms, data and next-generation scientific tools.",
-    motif: "grid",
-  },
-];
+import { ServicesSection } from "./services-section";
+import { NetworkVisual } from "./visuals";
 
 const shows = [
   {
@@ -76,33 +26,6 @@ const shows = [
   {
     name: "IVD & Diagnostics",
     detail: "Diagnostics, laboratory and MedTech exhibitions.",
-  },
-];
-
-const capabilities = [
-  {
-    title: "Compact Booths",
-    scale: "9–18 sqm",
-    copy: "High-clarity presence in a compact footprint — efficient, considered and fully branded.",
-    variant: "compact" as const,
-  },
-  {
-    title: "Custom Exhibition Stands",
-    scale: "18–72 sqm",
-    copy: "Bespoke architecture with meeting rooms, digital surfaces and product staging.",
-    variant: "custom" as const,
-  },
-  {
-    title: "Large-Scale Exhibitions",
-    scale: "72 sqm+",
-    copy: "Pavilion-level environments for flagship congresses and multi-day programs.",
-    variant: "large" as const,
-  },
-  {
-    title: "Regional & Global Programs",
-    scale: "Multi-market",
-    copy: "One design system, adapted and delivered across successive markets.",
-    variant: "program" as const,
   },
 ];
 
@@ -174,66 +97,8 @@ export function HomeSections() {
         </div>
       </section>
 
-      <section id="services" className="relative bg-offwhite py-24 lg:py-32">
-        <div className="mx-auto max-w-[1400px] px-6 lg:px-10">
-          <Reveal>
-            <p className="text-[11px] font-medium uppercase tracking-[0.32em] text-charcoal/50">
-              Services
-            </p>
-            <h2 className="mt-4 max-w-[16ch] text-4xl font-medium tracking-[-0.04em] text-charcoal lg:text-5xl">
-              From compact booths to international exhibition programs.
-            </h2>
-          </Reveal>
-          <div className="mt-16 grid gap-px overflow-hidden rounded-[28px] border border-silver/70 bg-silver/70 lg:grid-cols-2">
-            {services.map((service, i) => (
-              <Reveal key={service.title} delay={i * 0.05} className="h-full bg-white">
-                <article className="group h-full bg-white p-8 transition duration-500 hover:bg-offwhite lg:p-10">
-                  <div className="mb-10 flex items-start justify-between">
-                    <span className="font-mono text-[11px] tracking-[0.2em] text-hcx">
-                      {service.index}
-                    </span>
-                    <span className="x-mini opacity-40 transition group-hover:opacity-100" />
-                  </div>
-                  <h3 className="text-2xl font-medium tracking-[-0.03em] text-charcoal">
-                    {service.title}
-                  </h3>
-                  <p className="mt-4 max-w-md text-[15px] leading-relaxed text-charcoal/65">
-                    {service.copy}
-                  </p>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="industries" className="bg-white py-24 lg:py-32">
-        <div className="mx-auto max-w-[1400px] px-6 lg:px-10">
-          <Reveal>
-            <p className="text-[11px] font-medium uppercase tracking-[0.32em] text-charcoal/50">
-              Industries
-            </p>
-            <h2 className="mt-4 max-w-[18ch] text-4xl font-medium tracking-[-0.04em] text-charcoal lg:text-5xl">
-              Built for European and American life science brands.
-            </h2>
-          </Reveal>
-          <div className="mt-14 grid gap-5 sm:grid-cols-2 xl:grid-cols-5">
-            {industries.map((item, i) => (
-              <Reveal key={item.title} delay={i * 0.06}>
-                <article className="glass group flex h-full flex-col overflow-hidden rounded-[24px] p-5 transition duration-500 hover:-translate-y-1">
-                  <div className={`industry-motif motif-${item.motif}`} />
-                  <h3 className="mt-6 text-lg font-medium tracking-[-0.02em] text-charcoal">
-                    {item.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-charcoal/65">
-                    {item.copy}
-                  </p>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
+      <div id="work" />
+      <ServicesSection />
 
       <section id="experience" className="relative overflow-hidden bg-navy py-24 text-white lg:py-32">
         <div className="x-wash pointer-events-none absolute inset-0 opacity-20" />
@@ -259,39 +124,6 @@ export function HomeSections() {
                   <p className="mt-4 text-sm leading-relaxed text-silver">
                     {show.detail}
                   </p>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="capabilities" className="bg-offwhite py-24 lg:py-32">
-        <div className="mx-auto max-w-[1400px] px-6 lg:px-10">
-          <Reveal>
-            <p className="text-[11px] font-medium uppercase tracking-[0.32em] text-charcoal/50">
-              Exhibition / Booth Capabilities
-            </p>
-            <h2 className="mt-4 max-w-[16ch] text-4xl font-medium tracking-[-0.04em] text-charcoal lg:text-5xl">
-              Architecture scaled to the brief.
-            </h2>
-          </Reveal>
-          <div className="mt-14 grid gap-5 md:grid-cols-2">
-            {capabilities.map((item, i) => (
-              <Reveal key={item.title} delay={i * 0.05}>
-                <article className="glass grid overflow-hidden rounded-[28px] sm:grid-cols-[200px_1fr]">
-                  <BoothThumb variant={item.variant} />
-                  <div className="p-7">
-                    <p className="font-mono text-[11px] tracking-[0.18em] text-hcx">
-                      {item.scale}
-                    </p>
-                    <h3 className="mt-3 text-2xl font-medium tracking-[-0.03em] text-charcoal">
-                      {item.title}
-                    </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-charcoal/65">
-                      {item.copy}
-                    </p>
-                  </div>
                 </article>
               </Reveal>
             ))}
